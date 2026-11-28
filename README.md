@@ -31,7 +31,7 @@ Expected failures are a sealed `DomainResult`, not exceptions. The caller keeps 
 - `submit` is `TECH` only, and only while `OPEN`. If any required item is not done, it fails with code `required` and the phase stays `OPEN`. Otherwise the phase becomes `PENDING_ACK`.
 - `acknowledge` is `PHARMACIST` only, and only while `PENDING_ACK`. The phase becomes `CLOSED`.
 - `reopen` lets a pharmacist send `PENDING_ACK` back to `OPEN`. A technician who tries that fails with code `role`. Nobody can reopen `CLOSED` (code `terminal`).
-- `render` is plain text. It includes the initials, the phase, and each item as `[x]` or `[ ]`, with `(required)` on required items. No extra prose.
+- `render` is plain text. It includes the initials, the phase, and each item as `[x]` or `[ ]`, with `(required)` on required items. No extra prose. The closed screen displays this string.
 
 Initials are two or three letters. The seed shift uses initials `AB`, phase `OPEN`, five items, three of them required, and nothing done.
 
@@ -42,7 +42,7 @@ Wrong phase fails with code `phase`. The wrong role fails with code `role`.
 | Module | Responsibility |
 | --- | --- |
 | `domain` | Shift, items, phase, and role rules. No Android imports. |
-| `app` | Jetpack Compose list, checkbox, note field, role toggle, Submit, Acknowledge, and Reopen. Shows the domain error. Does not re-check the required-item rule. |
+| `app` | Jetpack Compose list, checkbox, note field, role toggle, Submit, Acknowledge, and Reopen. Shows the domain error. Does not re-check the required-item rule. When the phase is CLOSED the screen shows the plain-text output of `render`. |
 
 ## Stack
 

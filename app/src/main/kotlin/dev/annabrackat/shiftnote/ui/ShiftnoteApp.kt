@@ -104,7 +104,6 @@ fun ShiftnoteApp(model: ShiftViewModel = viewModel()) {
             color = Muted,
             style = MaterialTheme.typography.bodySmall,
         )
-        RoleToggle(model.role, model::selectRole)
         model.error?.let { message ->
             Text(message, color = Danger, style = MaterialTheme.typography.bodyMedium)
         }
@@ -120,6 +119,7 @@ fun ShiftnoteApp(model: ShiftViewModel = viewModel()) {
                     .padding(12.dp),
             )
         } else {
+            RoleToggle(model.role, model::selectRole)
             model.shift.items.forEach { item ->
                 Column(
                     modifier = Modifier
